@@ -468,3 +468,156 @@ main > div > section + form.glass {
     max-width: min(262px, calc(100% - 24px));
   }
 }
+
+
+/* Railway clean 3D experience v2 */
+
+section [class~="h-[380px]"][class~="overflow-hidden"] {
+  --scene-height: 380px;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-width: 0;
+  isolation: isolate;
+  background: #081f36 !important;
+  padding-bottom: 12px;
+}
+
+/* Unobstructed WebGL canvas */
+section [class~="h-[380px]"][class~="overflow-hidden"] > [role="img"] {
+  order: 0;
+  position: relative;
+  width: 100%;
+  height: var(--scene-height);
+  flex: 0 0 var(--scene-height);
+  min-width: 0;
+}
+
+/* Keep loading and vignette inside canvas */
+section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="inset-0"] {
+  top: 0;
+  bottom: auto;
+  height: var(--scene-height);
+}
+
+/* Compact information below model */
+section [class~="h-[380px]"][class~="overflow-hidden"] > .train3d-card-in {
+  order: 1;
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  margin: 8px 12px 0;
+  padding: 4px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: none;
+}
+
+section [class~="h-[380px]"][class~="overflow-hidden"] > .train3d-card-in > b {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+section [class~="h-[380px]"][class~="overflow-hidden"] > .train3d-card-in > span:last-child {
+  display: none;
+}
+
+/* Place instruction text below controls */
+section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="top-4"] {
+  order: 3;
+  position: relative;
+  inset: auto;
+  justify-content: center;
+  align-self: center;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin-top: 8px;
+  padding: 4px 8px;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-size: 11px;
+  opacity: .85;
+}
+
+/* Controls outside the 3D canvas */
+section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] {
+  order: 2;
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 12px 0;
+}
+
+section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.24);
+  background-color: rgba(255,255,255,.08);
+  box-shadow: none;
+  font-size: 12px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button[aria-pressed="true"] {
+  background-color: rgba(217,81,26,.65);
+  border-color: rgba(255,154,92,.8);
+}
+
+section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button:hover {
+  background-color: rgba(255,255,255,.18);
+}
+
+section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button[aria-pressed="true"]:hover {
+  background-color: rgba(217,81,26,.8);
+}
+
+section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button:last-child {
+  justify-content: center;
+}
+
+/* Phone and tablet optimization */
+@media (max-width: 1023px) {
+
+  section [class~="h-[380px]"][class~="overflow-hidden"] {
+    --scene-height: clamp(280px, 90vw, 420px);
+  }
+
+  section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button {
+    background-color: rgba(255,255,255,.055);
+    border-color: rgba(255,255,255,.24);
+    min-height: 46px;
+    font-size: 13px;
+  }
+
+  section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button[aria-pressed="true"] {
+    background-color: rgba(217,81,26,.55);
+  }
+}
+
+/* Wide desktop */
+@media (min-width: 1280px) {
+  section [class~="h-[380px]"][class~="overflow-hidden"] {
+    --scene-height: 420px;
+  }
+}
