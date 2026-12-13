@@ -368,3 +368,103 @@
   .hover-lift:hover, .btn:not(:disabled):hover, .chip:hover,
   .fchip:hover, .quick-btn:hover, .seat-available:hover { transform: none; }
 }
+
+
+/* Railway mobile responsive fix */
+main > div > section + form.glass {
+  margin-top: 16px;
+}
+
+@media (max-width: 1023px) {
+
+  /* Disable sticky mobile navbar */
+  header.no-print.sticky {
+    position: relative;
+    top: auto;
+    z-index: 10;
+  }
+
+  header.no-print > .wrap {
+    gap: 8px;
+  }
+
+  /* Compact scrollable navigation */
+  header.no-print nav[aria-label="Main"] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    min-width: 0;
+    padding: 4px;
+  }
+
+  header.no-print nav[aria-label="Main"] > button {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  header.no-print nav[aria-label="Main"] > button > span[aria-hidden] {
+    bottom: 0;
+  }
+
+  header.no-print > .wrap > span.mono {
+    margin-left: 0;
+    max-width: 100%;
+    font-size: 11px;
+  }
+
+  /* Contain interactive 3D train */
+  section [class~="h-[380px]"][class~="overflow-hidden"] {
+    isolation: isolate;
+    min-width: 0;
+  }
+
+  /* Coach buttons: responsive 2x2 grid */
+  section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button {
+    margin-left: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 10px;
+    font-size: 13px;
+    border-radius: 12px;
+    background-color: rgba(8, 31, 54, .95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button[aria-pressed="true"] {
+    background-color: #b93f0f;
+  }
+
+  section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="bottom-4"] > button:last-child {
+    justify-content: center;
+  }
+
+  /* Resize 3D instruction bar */
+  section [class~="h-[380px]"][class~="overflow-hidden"] > [class~="top-4"] {
+    left: 12px;
+    right: 12px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  /* Keep coach information inside scene */
+  section [class~="h-[380px]"][class~="overflow-hidden"] > .train3d-card-in {
+    left: 12px;
+    max-width: min(262px, calc(100% - 24px));
+  }
+}
